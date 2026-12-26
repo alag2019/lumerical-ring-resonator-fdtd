@@ -1,0 +1,33 @@
+basic_filename = 'E_RING_TM_R6_w33_g';
+
+
+for ( ii = 1:1:10 )
+{
+filename =basic_filename+num2str(ii);
+load(filename);
+
+QA1 = getresult("QanaA1","Q");
+QA2 = getresult("QanaA2","Q");
+QA3 = getresult("QanaA3","Q");
+QA4 = getresult("QanaA4","Q");
+QA5 = getresult("QanaA5","Q");
+QA6 = getresult("QanaA6","Q");
+
+QB1 = getresult("QanaB1","Q");
+QB2 = getresult("QanaB2","Q");
+QB3 = getresult("QanaB3","Q");
+QB4 = getresult("QanaB4","Q");
+QB5 = getresult("QanaB5","Q");
+
+QC1 = getresult("Qana1","Q");
+QC2 = getresult("Qana2","Q");
+
+pf = getresult("source","purcell");
+
+output_filename = "data_q_pf/data_strip_wp33_g"+num2str(ii);
+matlabsave(output_filename,QA1,QA2,QA3,QA4,QA5,QA6,QB1,QB2,QB3,QB4,QB5,QC1,QC2,pf);
+
+closeall;
+?ii;
+
+}

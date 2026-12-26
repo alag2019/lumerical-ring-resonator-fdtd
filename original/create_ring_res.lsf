@@ -1,0 +1,253 @@
+xmin = -(R + 0.5*w + Lx);
+xmax = R + 0.5*w + Lx;
+ymin = -(R + 0.5*w + gap + w + Ly);
+ymax = R + 0.5*w + Ly;
+zmin = -(0.5*height + Lz);
+zmax = 0.5*height + Lz;
+
+
+
+addring;
+set("name","ring");
+set("x",0);
+set("y",0);
+set("z",0);
+set("inner radius",R-0.5*w);
+set("outer radius",R+0.5*w);
+set("z span",height);
+set("material","SiN_Alag");
+
+addrect;
+set("name","bus");
+set("x",0);
+set("x span",40*a);
+set("y",-R - 0.5*w - gap - 0.5*w);
+set("y span",w);
+set("z",0);
+set("z span",height);
+set("material","SiN_Alag");
+
+addrect;
+set("name","buffer");
+set("x",0);
+set("x span",40*a);
+set("y",0);
+set("y span",40*a);
+set("z",-0.5*height-0.5*h_buf);
+set("z span",h_buf);
+set("index",1.45);
+
+
+
+
+
+#----------------------------------------------------------
+addmesh;
+set("name","structure mesh");
+set("x min",xmin);
+set("x max",xmax);
+set("y min",ymin);
+set("y max",ymax);
+set("z",0);
+set("z span",1.5*height);
+set("dx",0.03*a);
+set("dy",0.03*a);
+set("dz",0.025*a);
+
+addmesh;
+set("name","gap mesh");
+set("x min",xmin);
+set("x max",xmax);
+set("y min",-(R+0.5*w +gap));
+set("y max",-(R+0.5*w));
+set("z",0);
+set("z span",1.5*height);
+set("override x mesh",0);
+set("override z mesh",0);
+set("override y mesh",1);
+set("dy",0.01*a);
+
+#----------------------------------------------------------
+addobject("Qanalysis");
+set("name","Qana1");
+set("x",R);
+set("y",0);
+set("z",0);
+set("x span",0);
+set("y span",0);
+set("z span",0);
+set("nx",1);
+set("ny",1);
+set("nz",1);
+set("number resonances",20);
+set("make plots",0);
+
+addobject("Qanalysis");
+set("name","Qana2");
+set("x",R+0.1*a);
+set("y",0.1*a);
+set("z",0.1*a);
+set("x span",0);
+set("y span",0);
+set("z span",0);
+set("nx",1);
+set("ny",1);
+set("nz",1);
+set("number resonances",20);
+set("make plots",0);
+#----------------------------------------------------------
+addobject("Qanalysis");
+set("name","QanaA1");
+set("x",R*cos(60*pi/180));
+set("y",R*sin(60*pi/180));
+set("z",0);
+set("x span",0);
+set("y span",0);
+set("z span",0);
+set("nx",1);
+set("ny",1);
+set("nz",1);
+set("number resonances",20);
+set("make plots",0);
+
+addobject("Qanalysis");
+set("name","QanaA2");
+set("x",R*cos(62*pi/180));
+set("y",R*sin(62*pi/180));
+set("z",0);
+set("x span",0);
+set("y span",0);
+set("z span",0);
+set("nx",1);
+set("ny",1);
+set("nz",1);
+set("number resonances",20);
+set("make plots",0);
+
+addobject("Qanalysis");
+set("name","QanaA3");
+set("x",R*cos(64*pi/180));
+set("y",R*sin(64*pi/180));
+set("z",0);
+set("x span",0);
+set("y span",0);
+set("z span",0);
+set("nx",1);
+set("ny",1);
+set("nz",1);
+set("number resonances",20);
+set("make plots",0);
+
+addobject("Qanalysis");
+set("name","QanaA4");
+set("x",R*cos(66*pi/180));
+set("y",R*sin(66*pi/180));
+set("z",0);
+set("x span",0);
+set("y span",0);
+set("z span",0);
+set("nx",1);
+set("ny",1);
+set("nz",1);
+set("number resonances",20);
+set("make plots",0);
+
+addobject("Qanalysis");
+set("name","QanaA5");
+set("x",R*cos(68*pi/180));
+set("y",R*sin(68*pi/180));
+set("z",0);
+set("x span",0);
+set("y span",0);
+set("z span",0);
+set("nx",1);
+set("ny",1);
+set("nz",1);
+set("number resonances",20);
+set("make plots",0);
+
+addobject("Qanalysis");
+set("name","QanaA6");
+set("x",R*cos(70*pi/180));
+set("y",R*sin(70*pi/180));
+set("z",0);
+set("x span",0);
+set("y span",0);
+set("z span",0);
+set("nx",1);
+set("ny",1);
+set("nz",1);
+set("number resonances",20);
+set("make plots",0);
+
+
+
+addobject("Qanalysis");
+set("name","QanaB1");
+set("x",R*cos(44*pi/180));
+set("y",R*sin(44*pi/180));
+set("z",0);
+set("x span",0);
+set("y span",0);
+set("z span",0);
+set("nx",1);
+set("ny",1);
+set("nz",1);
+set("number resonances",20);
+set("make plots",0);
+
+addobject("Qanalysis");
+set("name","QanaB2");
+set("x",R*cos(45*pi/180));
+set("y",R*sin(45*pi/180));
+set("z",0);
+set("x span",0);
+set("y span",0);
+set("z span",0);
+set("nx",1);
+set("ny",1);
+set("nz",1);
+set("number resonances",20);
+set("make plots",0);
+
+addobject("Qanalysis");
+set("name","QanaB3");
+set("x",R*cos(46*pi/180));
+set("y",R*sin(46*pi/180));
+set("z",0);
+set("x span",0);
+set("y span",0);
+set("z span",0);
+set("nx",1);
+set("ny",1);
+set("nz",1);
+set("number resonances",20);
+set("make plots",0);
+
+addobject("Qanalysis");
+set("name","QanaB4");
+set("x",R*cos(47*pi/180));
+set("y",R*sin(47*pi/180));
+set("z",0);
+set("x span",0);
+set("y span",0);
+set("z span",0);
+set("nx",1);
+set("ny",1);
+set("nz",1);
+set("number resonances",20);
+set("make plots",0);
+
+addobject("Qanalysis");
+set("name","QanaB5");
+set("x",R*cos(48*pi/180));
+set("y",R*sin(48*pi/180));
+set("z",0);
+set("x span",0);
+set("y span",0);
+set("z span",0);
+set("nx",1);
+set("ny",1);
+set("nz",1);
+set("number resonances",20);
+set("make plots",0);

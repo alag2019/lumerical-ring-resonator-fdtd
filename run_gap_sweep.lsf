@@ -1,0 +1,66 @@
+# Lumerical FDTD: Q and Purcell factor of a SiN ring next to a bus waveguide,
+# swept over the ring-bus gap. Run from an open FDTD window: File > Run script.
+clear; newproject;
+um = 1e-6;
+R = 6*um;  w = 0.33*um;  height = 0.25*um;  h_buf = 10*um;       # geometry
+n_core = 2.087;  n_buf = 1.45;  n_top = 1.0;                      # indices
+loss_dB_cm = 2;                                                   # propagation loss
+lam_c = 0.738*um;  dlam = 0.05*um;                                # source band
+gaps = (0.12:0.02:0.30)*um;
+sim_time = 5000e-15;
+prefix = "ring_TM";
+run_now = 1;                                                      # 0: only write the .fsp files
+
+k_core = loss_dB_cm*100/(10*log10(exp(1)))*lam_c/(4*pi);          # imaginary index
+Lx = 3*w;  Ly = 2*w;  Lz = 3*height;
+
+mat = "SiN_lossy";
+if (!materialexists(mat)) { mm = addmaterial("(n,k) Material"); setmaterial(mm,"name",mat); }
+setmaterial(mat,"Refractive Index",n_core);
+setmaterial(mat,"Imaginary Refractive Index",k_core);
+
+for (jj = 1:length(gaps)) {
+    gap = gaps(jj);
+    switchtolayout; deleteall;
+    xmax = R + 0.5*w + Lx;  ymax = R + 0.5*w + Ly;
+    ymin = -(R + 0.5*w + gap + w + Ly);  zmax = 0.5*height + Lz;
+
+    addring; set("name","ring"); set("x",0); set("y",0); set("z",0);
+    set("inner radius",R-0.5*w); set("outer radius",R+0.5*w); set("z span",height);
+    set("material",mat);
+    addrect; set("name","bus"); set("x",0); set("x span",40*um);
+    set("y",-R-0.5*w-gap-0.5*w); set("y span",w); set("z",0); set("z span",height);
+    set("material",mat);
+    addrect; set("name","buffer"); set("x",0); set("x span",40*um); set("y",0); set("y span",40*um);
+    set("z max",-0.5*height); set("z min",-0.5*height-h_buf); set("index",n_buf);
+
+    addmesh; set("name","structure mesh"); set("x min",-xmax); set("x max",xmax);
+    set("y min",ymin); set("y max",ymax); set("z",0); set("z span",1.5*height);
+    set("dx",0.03*um); set("dy",0.03*um); set("dz",0.025*um);
+    addmesh; set("name","gap mesh"); set("x min",-xmax); set("x max",xmax);
+    set("y min",-(R+0.5*w+gap)); set("y max",-(R+0.5*w)); set("z",0); set("z span",1.5*height);
+    set("override x mesh",0); set("override z mesh",0); set("dy",0.01*um);
+
+    # Q-analysis groups on the ring, away from the source and the coupler
+    ang = [44; 60; 62; 64; 66; 68; 70];  nm = "QB1,QA1,QA2,QA3,QA4,QA5,QA6";
+    for (ii = 1:length(ang)) {
+        addobject("Qanalysis"); set("name",substring(nm,4*(ii-1)+1,3));
+        set("x",R*cos(ang(ii)*pi/180)); set("y",R*sin(ang(ii)*pi/180)); set("z",0);
+        set("x span",0); set("y span",0); set("z span",0);
+        set("nx",1); set("ny",1); set("nz",1); set("number resonances",20); set("make plots",0);
+    }
+    adddipole; set("name","source"); set("x",0); set("y",R); set("z",0);
+    set("center wavelength",lam_c); set("wavelength span",dlam);
+
+    addfdtd; set("x min",-xmax); set("x max",xmax); set("y min",ymin); set("y max",ymax);
+    set("z min",-zmax); set("z max",zmax); set("background index",n_top);
+    set("simulation time",sim_time); set("mesh accuracy",1); set("x min bc","Symmetric");
+    save(prefix+"_g"+num2str(jj));
+
+    if (run_now) {
+        run;
+        for (ii = 1:length(ang)) { select(substring(nm,4*(ii-1)+1,3)); runanalysis(substring(nm,4*(ii-1)+1,3)); }
+        QB1 = getresult("QB1","Q"); QA6 = getresult("QA6","Q"); pf = getresult("source","purcell");
+        matlabsave("data_"+prefix+"_g"+num2str(jj),QB1,QA6,pf,gap);
+    }
+}

@@ -1,0 +1,87 @@
+#----------------------------------------------------------
+a = 1e-6;
+#R = 4*a;
+w = 0.33*a;
+height = 0.25*a;
+h_buf = 10*a;
+
+background_index = 1.00;
+
+pol = 'TM';
+
+prefix = 'E';
+Ra = [6]*a;
+prop_loss_dBpercm = 2;
+gapa = [0.12:0.02:0.3]*a;
+simulation_time = 5000*1e-15;
+
+Lx = 3*w;
+Ly = 2*w;
+Lz = 3*height;
+S2 = 3*height;
+#----------------------------------------------------------
+mode_selection = 'fundamental ' +pol+ ' mode';
+lam_c = 0.738*a;
+dlam = 0.05*a;
+
+
+#SiN_Alag = addmaterial("(n,k) Material");
+##setmaterial(SiN_Alag ,"name","SiN_Alag");
+setmaterial("SiN_Alag" ,"Refractive Index",2.087);
+setmaterial("SiN_Alag" ,"Imaginary Refractive Index",(lam_c/a)*prop_loss_dBpercm*1.832*a);
+#----------------------------------------------------------
+
+for ( ii =  1:1:length(Ra) )
+{
+for ( jj = 1:1:length(gapa))
+{
+?ii;
+?jj;
+R = Ra(ii);
+gap = gapa(jj);
+
+monitor_pos_x = (R);
+monitor_pos_y = -(R + 0.5*w + gap + 0.5*w);
+monitor_yspan = 4*w;
+monitor_zspan = 4*height;
+
+source_pos_x =  0;
+source_pos_y =  R;
+source_pos_z =  0;
+
+#----------------------------------------------------------
+deleteall;
+create_ring_res;
+#----------------------------------------------------------
+adddipole;
+set("x",0);
+set("y",R);
+set("z",0);
+#set("mode selection",mode_selection);
+set("center wavelength",lam_c);
+set("wavelength span",dlam);
+
+addfdtd;
+set("x min",xmin);
+set("x max",xmax);
+set("y min",ymin);
+set("y max",ymax);
+set("z min",zmin);
+set("z max",zmax);
+set("background index",background_index);
+set("simulation time",simulation_time);
+set("mesh accuracy",1);
+set("x min bc", "Symmetric");
+
+
+#----------------------------------------------------------
+
+#----------------------------------------------------------
+
+
+
+filename = prefix+'_RING_'+pol+'_R' + num2str(R/a) + '_w' + num2str(100*w/a)+'_g'+num2str(jj);
+#?filename;
+save(filename);
+}
+}
